@@ -555,9 +555,9 @@ const tips = [];
 const totals = [];
 
 
-for (let i = 0; i < bill.length; i++) {
-    const tip = calcTips(bill[i]);
-    tips.push(bill);
+for (let i = 0; i < bill.length; i++) { first, call the function inside of the loop and replace  the argument with the bill value 
+    const tip = calcTips(bill[i]);      Second, push the already calculated bill value into the tip
+    tips.push(bill);                   And then finally we push the tip and the bills value inside of the total var, while conccatinating the both
     totals.push(tip + bill[i]);
 }
 console.log(bill, tips, totals);
@@ -593,12 +593,12 @@ for (let i = 1; i <= 20; i++) {
     console.log(i);
 }*/
 
-/////////////////////////////////////////////////////
+/////////////////////////////////////////////////////////////////////////////////////////////
 // for (let rep = 1; rep <= 10; rep++) {
 //   console.log(`lifting weights repitition ${rep}...`);
 // }
 
-const jonas = [
+/*const jonas = [
   'Jonas',
   'Schmedtmann',
   2037 - 1991,
@@ -608,6 +608,7 @@ const jonas = [
   true,
 ];
 
+
 const types = [];
 
 for (let i = 0; i < jonas.length; i++) {
@@ -616,6 +617,7 @@ for (let i = 0; i < jonas.length; i++) {
   types.push(jonas[i]);
 }
 console.log(types);
+*/
 
 // const years = [1991, 2007, 1969, 2020];
 // const ages = [];
@@ -659,7 +661,7 @@ for (let i = 0; i < jonas.length; i++) {
 
 // The while loop
 
-for (let rep = 1; rep <= 10; rep++) {
+/*for (let rep = 1; rep <= 10; rep++) {
   console.log(`Repitition ${rep}`);
 }
 
@@ -682,3 +684,82 @@ while (dice !== 6) {
   if (dice === 6) console.log('..... loop is about to end!');
 }
 // console.log(dice);
+*/
+
+/*Let's improve Steven's tip calculator even more, this time using loops!
+
+1. Create an array 'bills' containing all 10 test bill values
+2. Create empty arrays for the tips and the totals ('tips' and 'totals')
+3. Use the 'calcTip' function we wrote before (no need to repeat) to calculate tips and total values (bill + tip) for every bill value in the bills array. Use a for loop to perform the 10 calculations!
+
+TEST DATA: 22, 295, 176, 440, 37, 105, 10, 1100, 86 and 52
+
+HINT: Call calcTip in the loop and use the push method to add values to the tips and totals arrays 😉*/
+
+/*const calcTips = function (bill) {
+  return bill >= 50 && bill <= 300 ? bill * 0.15 : bill * 0.2;
+};
+
+const bill = [22, 295, 176, 440, 37, 105, 10, 1100, 86, 52];
+const tips = [];
+const totals = [];*/
+
+// How do I calculate for every bill value in the bills array
+
+/*ANS : first, call the function inside of the loop and replace  the argument with the bill value 
+ Second, push the already calculated bill value into the tip
+And then finally we push the tip and the bills value inside of the total var, while conccatinating the both*/
+
+/*for (let i = 0; i < bill.length; i++) {
+  const tip = calcTips(bill[i]);
+  tips.push(bill);
+  totals.push(tips + bill[i]);
+}
+
+console.log(bill);
+console.log(tips);
+console.log(totals);*/
+
+////////////////////////////////////////////
+// Functions
+/*function myName() {
+  console.log('Hellow world!');
+}
+myName(); // function declaration
+
+const monthlyAllowance = function () {
+  console.log('My monthly allowance is ' + 200 + 'k....');
+};
+
+monthlyAllowance();
+
+const fruityFunction = function (apples, oranges) {
+  return `This fruit juice was made with ${apples} apples and ${oranges} oranges...`;
+};
+
+console.log(fruityFunction(4, 3));
+console.log(fruityFunction(2, 9));
+
+const age = birthyear => 2026 - birthyear;
+const newAge = age(2003);
+console.log(newAge);*/
+
+// Objects
+
+const jonas = {
+  firstName: 'Jonas',
+  lastName: 'Schmedtmann',
+  age: 2037 - 1991,
+  job: 'teacher',
+  friends: ['Michael', 'Peter', 'Steven'],
+};
+
+const interestedIn = prompt(
+  'What do you want to know about Jonas? Choose between firstName, lastName, age, job, and friends',
+);
+
+if (jonas[interestedIn]) {
+  console.log(jonas[interestedIn]);
+} else {
+  console.log('Wrong Input try again!');
+}
