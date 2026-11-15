@@ -5,7 +5,6 @@ const btnCloseModal = document.querySelector('.close-modal');
 const btnsOpenModal = document.querySelectorAll('.show-modal');
 
 const openModel = function () {
-  console.log('Button clicked');
   modal.classList.remove('hidden');
   overLay.classList.remove('hidden');
 };
@@ -22,4 +21,10 @@ for (let i = 0; i < btnsOpenModal.length; i++) {
 btnCloseModal.addEventListener('click', closeModel);
 overLay.addEventListener('click', closeModel);
 
-// working with classes
+document.addEventListener('keydown', function (e) {
+  // console.log(e.key);
+
+  if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+    closeModel();
+  }
+});
