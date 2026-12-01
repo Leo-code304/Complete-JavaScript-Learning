@@ -48,7 +48,46 @@ const restaurant = {
   order: function (staterIndex, mainIndex) {
     return [this.starterMenu[staterIndex], this.mainMenu[mainIndex]];
   },
+
+  orderDelivery: function ({
+    staterIndex = 1,
+    mainIndex = 0,
+    time = '20:00',
+    address,
+  }) {
+    console.log(
+      `Order received! ${this.starterMenu[staterIndex]} and ${this.mainMenu[mainIndex]} will be delivered to ${address} at ${time}.`,
+    );
+  },
 };
+
+const arr = [7, 8, 9];
+const badNewArr = [1, 2, arr[0], arr[1], arr[2]];
+console.log(badNewArr);
+
+const newArr = [1, 2, ...arr];
+console.log(newArr);
+
+console.log(...newArr);
+console.log(1, 2, 7, 8, 9);
+
+const newMenu = [...restaurant.mainMenu, 'Gnocci'];
+console.log(newMenu);
+
+/*
+/////////////////////////////////////
+// Destructuring Objects
+restaurant.orderDelivery({
+  time: '22:30',
+  address: 'via del Sole, 21',
+  mainIndex: 2,
+  staterIndex: 2,
+});
+
+restaurant.orderDelivery({
+  address: 'via del Sole, 21',
+  staterIndex: 1,
+});
 
 const { name, openingHours, categories } = restaurant;
 console.log(name, openingHours, categories);
@@ -76,6 +115,7 @@ const {
   fri: { open, close },
 } = openingHours;
 console.log(open, close);
+*/
 
 /////////////////////////////////////////
 // Destructuring arrays
@@ -92,10 +132,10 @@ let [main, , secondary] = restaurant.categories;
 console.log(main, secondary);
 
 // Switching variables
-// const temp = main;
-// main = secondary;
-// secondary = temp;
-// console.log(main, secondary);
+const temp = main;
+main = secondary;
+secondary = temp;
+console.log(main, secondary);
 
 [main, secondary] = [secondary, main];
 console.log(main, secondary);
