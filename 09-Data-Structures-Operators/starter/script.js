@@ -59,6 +59,10 @@ const restaurant = {
       `Order received! ${this.starterMenu[staterIndex]} and ${this.mainMenu[mainIndex]} will be delivered to ${address} at ${time}.`,
     );
   },
+
+  orderPasta: function (ing1, ing2, ing3) {
+    console.log(`Here is your delicious pasta ${ing1}, ${ing2}, ${ing3}`);
+  },
 };
 
 const arr = [7, 8, 9];
@@ -73,6 +77,22 @@ console.log(1, 2, 7, 8, 9);
 
 const newMenu = [...restaurant.mainMenu, 'Gnocci'];
 console.log(newMenu);
+
+// Copy array
+const mainMenu = [...restaurant.mainMenu];
+
+// Joining 2 arrays
+const menu = [...restaurant.mainMenu, ...restaurant.starterMenu];
+console.log(menu);
+
+// Iterables : Arrays, Strings, Maps, Sets but NOT objects
+const str = 'Jonas';
+const letters = [...str, '', 'S.'];
+console.log(letters);
+console.log(...str);
+// console.log(`${...str} Schmedtmann`);
+
+const ingredients = [prompt("Let's make pasta! Ingredient 1?")];
 
 /*
 /////////////////////////////////////
