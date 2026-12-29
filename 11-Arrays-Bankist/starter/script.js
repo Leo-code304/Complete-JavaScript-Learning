@@ -72,7 +72,7 @@ const displayMovements = function (movements, sort = false) {
     const html = ` 
         <div class="movements__row">
           <div class="movements__type movements__type--${type}">${i + 1} ${type} </div>
-          <div class="movements__value">${mov}</div>
+          <div class="movements__value">${mov}€</div>
         </div>
         `;
 
@@ -221,14 +221,6 @@ btnSort.addEventListener('click', function (e) {
   sorted = !sorted;
 });
 
-labelBalance.addEventListener('click', function () {
-  const movementUI = Array.from(
-    document.querySelectorAll('.movements_value'),
-    el => Number(el.textContent.replace('€', '')),
-  );
-  console.log(movementUI);
-});
-
 ////////////////////////////////////////////////
 const movements = [200, 450, -400, 3000, -650, -130, 70, 1300];
 
@@ -371,4 +363,18 @@ console.log(movements);
 console.log(firstWithdrawal);
 const account = accounts.find(acc => acc.owner === 'Jessica Davis');
 console.log(account);
+*/
+
+// Array.from
+/*const y = Array.from({ length: 7 }, () => 1);
+console.log(y);
+
+const k = Array.from({ length: 7 }, (_, i) => i + 1);
+console.log(k);
+
+labelBalance.addEventListener('click', function () {
+  const movementsUI = Array.from(document.querySelectorAll('.movements_value'));
+
+  console.log(movementsUI.map(el => el.textContent.replace('€', '')));
+});
 */
